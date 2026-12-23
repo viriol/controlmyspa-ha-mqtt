@@ -570,7 +570,7 @@ class App extends EventEmitter {
     let stateTopic = `${topicPrefix}/spa`;
     let modeCommandTopic = `${topicPrefix}/heaterMode`;
     let tempCommandTopic = `${topicPrefix}/temp`;
-    let actionTopic = `${topicPrefix}/heating/0`;
+    let actionTopic = `${topicPrefix}/heater/0`;
     let objectId = `${spaId}`;
     let uniqueId = `controlmyspa_${objectId}_climate`;
     let modes = ["off", "heat"];
@@ -601,7 +601,7 @@ class App extends EventEmitter {
       "min_temp": minTemp,
       "max_temp": maxTemp,
       "action_topic": actionTopic,
-      "action_template": "{% if (value_json.value == \"OFF\") %}off{% elif (value_json.value == \"HIGH\") %}heating{% else %}off{% endif %}",
+      "action_template": "{% if value_json.value == \"ON\" %}heating{% else %}idle{% endif %}",
       "availability": self.getAvailabilityDiscovery(spa),
       "device": self.getDeviceDiscovery(spa)
     };
